@@ -10,7 +10,7 @@ A Next.js application for running timed multiple-choice exams. Students can expl
 
 ### Answer evaluation
 
-[The evaluator](src/lib/ai-evaluator.ts) uses OpenAI when configured and falls back to local rules when the key is absent or a request fails. Review automated scores against the original explanation before using them for grading. Use synthetic answers for local testing.
+[The evaluator](src/lib/ai-evaluator.ts) assigns zero for an incorrect choice. For a correct choice, it assesses the written justification using OpenAI when configured or local rules when no key is present. If an API call fails, the evaluator returns a pending result with provisional full marks. Check pending attempts manually. Review automated scores against the original explanation before using them for grading. Use synthetic answers for local testing.
 
 ## Local setup
 
